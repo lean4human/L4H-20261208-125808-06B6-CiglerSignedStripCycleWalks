@@ -24,6 +24,30 @@
           "value": "这些等式用环图上的普通游走计数求出条带内带符号的路径权重和，并把周期性的下降步权重与环图游走的步数奇偶及相邻奇偶项的倍比联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest strip has k=1 and height 2, with a cycle of four vertices. At n=0 the signed paths have lengths 2 and 4. The cycle walks have lengths 1 and 2.",
+        "correspondence": {
+          "conclusion": "The odd signed sum is the (0,1) matrix entry. The even signed sum is the (0,0) matrix entry, which equals twice the odd sum.",
+          "correspondence": "Equations (14), (36) and (52) give the signed sum of paths of 2r steps. The matrix power in (74) counts r steps. Equation (73) independently gives an unsigned r-step row sum over all endpoints.",
+          "definitions": "The matrix uses the two ±1 congruences. The signed finite sum enumerates strip-bounded Dyck paths with the periodic arrival weights evaluated at one.",
+          "hypotheses": "The strip height is 4k−2 for positive k, and n is any nonnegative integer.",
+          "reviewer": "site-review-6OV4wjwqEGtQZZtUdCaP_4eHDDQzFca4Arwv6tboVJg",
+          "scope": "The three conjuncts cover the full numbered Conjecture 1 in v2. Conjectures 2 and 3 and the coefficient-row properties in §4 have their own scopes.",
+          "source_statement": "Johann Cigler, arXiv:2608.03363v2 (2 September 2026), §3, Conjecture 1, equation (74), p. 16."
+        },
+        "dependencies": "The target contains its own path and matrix definitions and imports the Mathlib polynomial, modular arithmetic and matrix modules. CiglerCycleWalk.result at fixed TrureTuring revision 6a8f937d37846efcc7c664305f7b5038f5239c57 supplies the later formal proof.",
+        "domains": "Natural k, n, r and strip heights, integer prefix heights and signed sums, and cycle vertices in ZMod (4*k).",
+        "evidence": {
+          "audit_sha256": "dcc0f8a6675c921e6d0581d31b2f607741c45835807dc66ad39cec85c676b562",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2fa0577504ecd91f7f7097367a28c49fefb7d12263d3361539e99dab2f602dce"
+        },
+        "nonvacuity": "For every k≥1, the length-two Dyck path UD has weight 1 and the length-four Dyck paths UUDD and UDUD each have weight 1. The cycle has one one-step walk from 0 to 1 and two two-step returns to 0.",
+        "preparer": "site-publication-6c751fa035ea8f5e9ee20ea3eeb2740f2f6a662e",
+        "reviewer": "site-review-6OV4wjwqEGtQZZtUdCaP_4eHDDQzFca4Arwv6tboVJg",
+        "source_sha256": "18dd4961d8900a9a90c848d062e585186b470cf8633f4e7be1d5a8e8618c70b7",
+        "target_digest": "6b70e2cb3520ea19f04e04e966dbdcd6c2a3fcaf1eb1e3849af07ad6cbd30fde"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "6c751fa035ea8f5e9ee20ea3eeb2740f2f6a662e",
         "sha256": "18dd4961d8900a9a90c848d062e585186b470cf8633f4e7be1d5a8e8618c70b7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6b70e2cb3520ea19f04e04e966dbdcd6c2a3fcaf1eb1e3849af07ad6cbd30fde"
     }
   }
