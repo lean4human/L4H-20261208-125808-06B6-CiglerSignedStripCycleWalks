@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k\\ge 1$ and $n\\ge 0$ be integers and set $m=4k-2$.",
+      "id": "indices-and-height",
+      "lean_fragment": "∀ (k n : ℕ) (hk : 1 ≤ k),\n    letI : NeZero (4 * k) := ⟨by omega⟩\n    let m := 4 * k - 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrix $U_k$ is the adjacency matrix of the cycle on $\\{0,1,\\ldots,4k-1\\}$. Its $(i,j)$ entry is $1$ if $j-i\\equiv 1$ or $-1\\pmod{4k}$, and $0$ otherwise.",
+      "id": "cycle-adjacency",
+      "lean_fragment": "Matrix.of fun i j => if i + 1 = j ∨ i - 1 = j then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the signed sum over Dyck paths of $2r$ unit up- and down-steps from $(0,0)$ to $(2r,0)$ that stay in $0\\le y\\le m$",
+      "id": "strip-paths",
+      "lean_fragment": "(∀ j ≤ path.length, 0 ≤ heightAfter path j ∧ heightAfter path j ≤ m) ∧\n    heightAfter path path.length = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Up-steps have weight $1$, and a down-step from height $j+1$ to height $j$ has weight $(-1)^{\\lfloor j/2\\rfloor}$. These are the $q=-1$ weights at $t=1$.",
+      "id": "signed-sum",
+      "lean_fragment": "(∑ word : Fin (2 * r) → Bool,\n    if IsStripDyck m (List.ofFn word) then pathWeight (List.ofFn word) else 0).eval 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c_{2n+1}^{(m)}=(U_k^{2n+1})_{0,1}",
+      "id": "odd-walk-count",
+      "lean_fragment": "CiglerCycle.signedStrip m (2 * n + 1) = (CiglerCycle.adj k ^ (2 * n + 1)) 0 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c_{2n+2}^{(m)}=(U_k^{2n+2})_{0,0}",
+      "id": "even-walk-count",
+      "lean_fragment": "CiglerCycle.signedStrip m (2 * n + 2) = (CiglerCycle.adj k ^ (2 * n + 2)) 0 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(U_k^{2n+2})_{0,0}=2c_{2n+1}^{(m)}",
+      "id": "factor-of-two",
+      "lean_fragment": "(CiglerCycle.adj k ^ (2 * n + 2)) 0 0 = 2 * CiglerCycle.signedStrip m (2 * n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6c751fa035ea8f5e9ee20ea3eeb2740f2f6a662e",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture expresses the two successive signed strip sums as cycle adjacency entries and records their factor of two.",
+      "credit": "Johann Cigler derives the factor of two in v1 equation (57) and proposes the odd walk interpretation in the following paragraph. He states the two matrix entries and the factor of two together in v2 Conjecture 1. The later TrureTuring proof covers all three equalities.",
+      "motivation": "Cigler studies signed Narayana path sums at t=1 and uses small strips and sequence references to conjecture a cycle-walk interpretation.",
+      "statement": "Show that for all such $k$ and $n$,\n$$\nc_{2n+1}^{(m)}=(U_k^{2n+1})_{0,1},\\qquad\nc_{2n+2}^{(m)}=(U_k^{2n+2})_{0,0}=2c_{2n+1}^{(m)}.\n$$",
+      "title": "Cigler’s Conjecture 1 on Signed Dyck Paths and Cycle Walks"
+    },
+    "zh": {
+      "contribution": "猜想把相邻奇偶半长度的条带带符号和写成环图邻接矩阵幂的两个矩阵元，并给出它们的二倍关系。",
+      "credit": "Johann Cigler 在初版式 (57) 推导二倍关系，紧接着提出奇数步的环图解释。修订版猜想 1 将两个矩阵元和二倍关系一并写出。TrureTuring 后续形式化证明了全部三条等式。",
+      "motivation": "Johann Cigler 研究 t=1 时的带符号 Narayana 路径和，由较窄条带的计算和 OEIS 记录提出环图游走解释。",
+      "statement": "证明对所有上述 $k,n$ 均有\n$$\nc_{2n+1}^{(m)}=(U_k^{2n+1})_{0,1},\\qquad\nc_{2n+2}^{(m)}=(U_k^{2n+2})_{0,0}=2c_{2n+1}^{(m)}.\n$$",
+      "title": "Cigler 猜想 1：带符号的 Dyck 路径与环图游走"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-125808-06B6-CiglerSignedStripCycleWalks",
+  "review_scope": {
+    "boundary_cases": "The smallest strip has k=1 and height 2, with a cycle of four vertices. At n=0 the signed paths have lengths 2 and 4. The cycle walks have lengths 1 and 2.",
+    "correspondence": {
+      "conclusion": "The odd signed sum is the (0,1) matrix entry. The even signed sum is the (0,0) matrix entry, which equals twice the odd sum.",
+      "correspondence": "Equations (14), (36) and (52) give the signed sum of paths of 2r steps. The matrix power in (74) counts r steps. Equation (73) independently gives an unsigned r-step row sum over all endpoints.",
+      "definitions": "The matrix uses the two ±1 congruences. The signed finite sum enumerates strip-bounded Dyck paths with the periodic arrival weights evaluated at one.",
+      "hypotheses": "The strip height is 4k−2 for positive k, and n is any nonnegative integer.",
+      "reviewer": "site-review-6OV4wjwqEGtQZZtUdCaP_4eHDDQzFca4Arwv6tboVJg",
+      "scope": "The three conjuncts cover the full numbered Conjecture 1 in v2. Conjectures 2 and 3 and the coefficient-row properties in §4 have their own scopes.",
+      "source_statement": "Johann Cigler, arXiv:2608.03363v2 (2 September 2026), §3, Conjecture 1, equation (74), p. 16."
+    },
+    "dependencies": "The target contains its own path and matrix definitions and imports the Mathlib polynomial, modular arithmetic and matrix modules. CiglerCycleWalk.result at fixed TrureTuring revision 6a8f937d37846efcc7c664305f7b5038f5239c57 supplies the later formal proof.",
+    "domains": "Natural k, n, r and strip heights, integer prefix heights and signed sums, and cycle vertices in ZMod (4*k).",
+    "nonvacuity": "For every k≥1, the length-two Dyck path UD has weight 1 and the length-four Dyck paths UUDD and UDUD each have weight 1. The cycle has one one-step walk from 0 to 1 and two two-step returns to 0.",
+    "preparer": "site-publication-6c751fa035ea8f5e9ee20ea3eeb2740f2f6a662e",
+    "reviewer": "site-review-6OV4wjwqEGtQZZtUdCaP_4eHDDQzFca4Arwv6tboVJg",
+    "source_sha256": "18dd4961d8900a9a90c848d062e585186b470cf8633f4e7be1d5a8e8618c70b7",
+    "target_digest": "6b70e2cb3520ea19f04e04e966dbdcd6c2a3fcaf1eb1e3849af07ad6cbd30fde"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johann Cigler"
+    ],
+    "locator": "§3, Conjecture 1, equation (74), p. 16",
+    "path": "README.md",
+    "prior_credit": "Cigler derived the factor of two in v1, equation (57), and suggested the odd-index cycle interpretation immediately after it. He stated the complete matrix identities as Conjecture 1 in v2. TrureTuring proves all three equalities in CiglerCycleWalk.result at commit 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+    "revision": "6c751fa035ea8f5e9ee20ea3eeb2740f2f6a662e",
+    "sha256": "18dd4961d8900a9a90c848d062e585186b470cf8633f4e7be1d5a8e8618c70b7"
+  },
+  "source_digest": "18dd4961d8900a9a90c848d062e585186b470cf8633f4e7be1d5a8e8618c70b7",
+  "sources": {
+    "README.md": {
+      "sha256": "18dd4961d8900a9a90c848d062e585186b470cf8633f4e7be1d5a8e8618c70b7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Algebra.Polynomial.Eval.Defs\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.LinearAlgebra.Matrix.Notation\n\nopen scoped BigOperators\n\n/-- The signed height after the first `j` steps, with `true` denoting an up-step. -/\ndef CiglerCycle.heightAfter (path : List Bool) (j : ℕ) : ℤ :=\n  ((path.take j).map fun up => if up then (1 : ℤ) else -1).sum\n\n/-- Every prefix stays in the strip and the final height is zero. -/\ndef CiglerCycle.IsStripDyck (m : ℕ) (path : List Bool) : Prop :=\n  (∀ j ≤ path.length, 0 ≤ heightAfter path j ∧ heightAfter path j ≤ m) ∧\n    heightAfter path path.length = 0\n\n/-- The `q = -1` down-step weights before evaluation at one. -/\nnoncomputable def CiglerCycle.downWeight (j : ℕ) : Polynomial ℤ :=\n  if j % 4 = 0 then 1 else if j % 4 = 1 then Polynomial.X else if j % 4 = 2 then -1\n  else -Polynomial.X\n\n/-- Up-steps have weight one. A down-step receives the weight of its arrival height. -/\nnoncomputable def CiglerCycle.pathWeight (path : List Bool) : Polynomial ℤ :=\n  ((List.range path.length).map fun i =>\n    if path.getD i true then 1 else downWeight (heightAfter path (i + 1)).toNat).prod\n\nopen Classical in\n/-- Evaluate the signed sum of paths of semilength `r` at one. -/\nnoncomputable def CiglerCycle.signedStrip (m r : ℕ) : ℤ :=\n  (∑ word : Fin (2 * r) → Bool,\n    if IsStripDyck m (List.ofFn word) then pathWeight (List.ofFn word) else 0).eval 1\n\n/-- The adjacency matrix on residues modulo `4 * k`, for positive `k`. -/\ndef CiglerCycle.adj (k : ℕ) : Matrix (ZMod (4 * k)) (ZMod (4 * k)) ℤ :=\n  Matrix.of fun i j => if i + 1 = j ∨ i - 1 = j then 1 else 0\n\n/-- Cigler, arXiv:2608.03363v2, Section 3, Conjecture 1, equation (74). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k n : ℕ) (hk : 1 ≤ k),\n    letI : NeZero (4 * k) := ⟨by omega⟩\n    let m := 4 * k - 2\n    CiglerCycle.signedStrip m (2 * n + 1) = (CiglerCycle.adj k ^ (2 * n + 1)) 0 1 ∧\n      CiglerCycle.signedStrip m (2 * n + 2) = (CiglerCycle.adj k ^ (2 * n + 2)) 0 0 ∧\n      (CiglerCycle.adj k ^ (2 * n + 2)) 0 0 = 2 * CiglerCycle.signedStrip m (2 * n + 1)\n",
+    "state": "preparing",
+    "target_digest": "6b70e2cb3520ea19f04e04e966dbdcd6c2a3fcaf1eb1e3849af07ad6cbd30fde"
+  },
+  "target_id": "proposition"
+}

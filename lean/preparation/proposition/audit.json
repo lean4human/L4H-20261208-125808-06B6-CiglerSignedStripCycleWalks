@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest strip has k=1 and height 2, with a cycle of four vertices. At n=0 the signed paths have lengths 2 and 4. The cycle walks have lengths 1 and 2.",
+      "clause": "indices-and-height",
+      "conclusion": "The integer height 4k−2 agrees with the natural subtraction at every admissible k.",
+      "definitions": "The positive bound makes both the modulus and the strip height well defined in the source range.",
+      "dependencies": "The target contains its own path and matrix definitions and imports the Mathlib polynomial, modular arithmetic and matrix modules. CiglerCycleWalk.result at fixed TrureTuring revision 6a8f937d37846efcc7c664305f7b5038f5239c57 supplies the later formal proof.",
+      "hypotheses": "The natural numbers k and n give the stated integer domains, with hk imposing positivity of k.",
+      "nonvacuity": "For every k≥1, the length-two Dyck path UD has weight 1 and the length-four Dyck paths UUDD and UDUD each have weight 1. The cycle has one one-step walk from 0 to 1 and two two-step returns to 0.",
+      "quantifiers": "Every positive integer k and every nonnegative integer n are covered.",
+      "scope_and_credit": "Johann Cigler derives the factor of two in v1 equation (57) and proposes the odd walk interpretation in the following paragraph. He states the two matrix entries and the factor of two together in v2 Conjecture 1. The later TrureTuring proof covers all three equalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest strip has k=1 and height 2, with a cycle of four vertices. At n=0 the signed paths have lengths 2 and 4. The cycle walks have lengths 1 and 2.",
+      "clause": "cycle-adjacency",
+      "conclusion": "CiglerCycle.adj k has all and only the stated unit entries.",
+      "definitions": "ZMod (4 * k) indexes the vertices by residue classes. The two modular tests are the two source congruences.",
+      "dependencies": "The target contains its own path and matrix definitions and imports the Mathlib polynomial, modular arithmetic and matrix modules. CiglerCycleWalk.result at fixed TrureTuring revision 6a8f937d37846efcc7c664305f7b5038f5239c57 supplies the later formal proof.",
+      "hypotheses": "The modulus is at least four, so both neighbors of every vertex are distinct.",
+      "nonvacuity": "For every k≥1, the length-two Dyck path UD has weight 1 and the length-four Dyck paths UUDD and UDUD each have weight 1. The cycle has one one-step walk from 0 to 1 and two two-step returns to 0.",
+      "quantifiers": "Every positive integer k and every nonnegative integer n are covered.",
+      "scope_and_credit": "Johann Cigler derives the factor of two in v1 equation (57) and proposes the odd walk interpretation in the following paragraph. He states the two matrix entries and the factor of two together in v2 Conjecture 1. The later TrureTuring proof covers all three equalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest strip has k=1 and height 2, with a cycle of four vertices. At n=0 the signed paths have lengths 2 and 4. The cycle walks have lengths 1 and 2.",
+      "clause": "strip-paths",
+      "conclusion": "The selected Boolean words are the Dyck paths in equation (14).",
+      "definitions": "The integer sum of the signed Boolean prefix computes the height at each vertex. The empty prefix starts at zero.",
+      "dependencies": "The target contains its own path and matrix definitions and imports the Mathlib polynomial, modular arithmetic and matrix modules. CiglerCycleWalk.result at fixed TrureTuring revision 6a8f937d37846efcc7c664305f7b5038f5239c57 supplies the later formal proof.",
+      "hypotheses": "Every prefix lies in the inclusive strip and the last height equals zero.",
+      "nonvacuity": "For every k≥1, the length-two Dyck path UD has weight 1 and the length-four Dyck paths UUDD and UDUD each have weight 1. The cycle has one one-step walk from 0 to 1 and two two-step returns to 0.",
+      "quantifiers": "Every positive integer k and every nonnegative integer n are covered.",
+      "scope_and_credit": "Johann Cigler derives the factor of two in v1 equation (57) and proposes the odd walk interpretation in the following paragraph. He states the two matrix entries and the factor of two together in v2 Conjecture 1. The later TrureTuring proof covers all three equalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest strip has k=1 and height 2, with a cycle of four vertices. At n=0 the signed paths have lengths 2 and 4. The cycle walks have lengths 1 and 2.",
+      "clause": "signed-sum",
+      "conclusion": "Evaluation gives the integer sign (−1)^floor(j/2) at each arrival height and the signed sum from (14), (36) and (52).",
+      "definitions": "List.ofFn enumerates each word of length 2r once. The product uses 1 on an up-step and the polynomial weight indexed by the down-step arrival height. The residues modulo four give 1, X, −1 and −X.",
+      "dependencies": "The target contains its own path and matrix definitions and imports the Mathlib polynomial, modular arithmetic and matrix modules. CiglerCycleWalk.result at fixed TrureTuring revision 6a8f937d37846efcc7c664305f7b5038f5239c57 supplies the later formal proof.",
+      "hypotheses": "On included paths every arrival height is nonnegative and conversion to a natural preserves it. The sum is evaluated at X=1.",
+      "nonvacuity": "For every k≥1, the length-two Dyck path UD has weight 1 and the length-four Dyck paths UUDD and UDUD each have weight 1. The cycle has one one-step walk from 0 to 1 and two two-step returns to 0.",
+      "quantifiers": "Every positive integer k and every nonnegative integer n are covered.",
+      "scope_and_credit": "Johann Cigler derives the factor of two in v1 equation (57) and proposes the odd walk interpretation in the following paragraph. He states the two matrix entries and the factor of two together in v2 Conjecture 1. The later TrureTuring proof covers all three equalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest strip has k=1 and height 2, with a cycle of four vertices. At n=0 the signed paths have lengths 2 and 4. The cycle walks have lengths 1 and 2.",
+      "clause": "odd-walk-count",
+      "conclusion": "The first conjunct matches the first line of equation (74).",
+      "definitions": "The odd power of the adjacency matrix counts walks from vertex 0 to vertex 1.",
+      "dependencies": "The target contains its own path and matrix definitions and imports the Mathlib polynomial, modular arithmetic and matrix modules. CiglerCycleWalk.result at fixed TrureTuring revision 6a8f937d37846efcc7c664305f7b5038f5239c57 supplies the later formal proof.",
+      "hypotheses": "The signed paths have semilength 2n+1 and the cycle walks take 2n+1 steps.",
+      "nonvacuity": "For every k≥1, the length-two Dyck path UD has weight 1 and the length-four Dyck paths UUDD and UDUD each have weight 1. The cycle has one one-step walk from 0 to 1 and two two-step returns to 0.",
+      "quantifiers": "Every positive integer k and every nonnegative integer n are covered.",
+      "scope_and_credit": "Johann Cigler derives the factor of two in v1 equation (57) and proposes the odd walk interpretation in the following paragraph. He states the two matrix entries and the factor of two together in v2 Conjecture 1. The later TrureTuring proof covers all three equalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest strip has k=1 and height 2, with a cycle of four vertices. At n=0 the signed paths have lengths 2 and 4. The cycle walks have lengths 1 and 2.",
+      "clause": "even-walk-count",
+      "conclusion": "The second conjunct gives the first equality of the second line of equation (74).",
+      "definitions": "The even power of the adjacency matrix counts returns to vertex 0.",
+      "dependencies": "The target contains its own path and matrix definitions and imports the Mathlib polynomial, modular arithmetic and matrix modules. CiglerCycleWalk.result at fixed TrureTuring revision 6a8f937d37846efcc7c664305f7b5038f5239c57 supplies the later formal proof.",
+      "hypotheses": "The signed paths have semilength 2n+2 and the cycle walks take 2n+2 steps.",
+      "nonvacuity": "For every k≥1, the length-two Dyck path UD has weight 1 and the length-four Dyck paths UUDD and UDUD each have weight 1. The cycle has one one-step walk from 0 to 1 and two two-step returns to 0.",
+      "quantifiers": "Every positive integer k and every nonnegative integer n are covered.",
+      "scope_and_credit": "Johann Cigler derives the factor of two in v1 equation (57) and proposes the odd walk interpretation in the following paragraph. He states the two matrix entries and the factor of two together in v2 Conjecture 1. The later TrureTuring proof covers all three equalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest strip has k=1 and height 2, with a cycle of four vertices. At n=0 the signed paths have lengths 2 and 4. The cycle walks have lengths 1 and 2.",
+      "clause": "factor-of-two",
+      "conclusion": "The third conjunct gives the second equality of the second line of equation (74).",
+      "definitions": "The even return count and the odd signed sum are integer quantities.",
+      "dependencies": "The target contains its own path and matrix definitions and imports the Mathlib polynomial, modular arithmetic and matrix modules. CiglerCycleWalk.result at fixed TrureTuring revision 6a8f937d37846efcc7c664305f7b5038f5239c57 supplies the later formal proof.",
+      "hypotheses": "Both counts use the same k, and the successive lengths are 2n+1 and 2n+2.",
+      "nonvacuity": "For every k≥1, the length-two Dyck path UD has weight 1 and the length-four Dyck paths UUDD and UDUD each have weight 1. The cycle has one one-step walk from 0 to 1 and two two-step returns to 0.",
+      "quantifiers": "Every positive integer k and every nonnegative integer n are covered.",
+      "scope_and_credit": "Johann Cigler derives the factor of two in v1 equation (57) and proposes the odd walk interpretation in the following paragraph. He states the two matrix entries and the factor of two together in v2 Conjecture 1. The later TrureTuring proof covers all three equalities.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2fa0577504ecd91f7f7097367a28c49fefb7d12263d3361539e99dab2f602dce",
+  "repository": "lean4human/L4H-20261208-125808-06B6-CiglerSignedStripCycleWalks",
+  "reviewer_operation": "site-review-6OV4wjwqEGtQZZtUdCaP_4eHDDQzFca4Arwv6tboVJg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The versioned paper gives the data in §1 pp. 2 and 4, eq. (36) p. 7, eq. (52) p. 10 and the complete statement in §3 p. 16. Both published languages and the frozen Lean file preserve the strip, step weights, both lengths and endpoints, the factor of two, and the full parameter range. The explanation of (73) follows its matrix row sum over every endpoint. The earlier prose by (72) uses endpoint (r,0), which is inconsistent for odd r and does not enter the target. The revision-1 target matches the submitted bytes. The complete later proof independently compiles against those bytes and the fixed upstream declaration.",
+  "source_digest": "18dd4961d8900a9a90c848d062e585186b470cf8633f4e7be1d5a8e8618c70b7",
+  "target_id": "proposition"
+}
