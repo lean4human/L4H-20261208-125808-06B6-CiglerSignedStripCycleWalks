@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-125808-06B6-CiglerSignedStripCycleWalks",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that for all such $k$ and $n$,\n$$\nc_{2n+1}^{(m)}=(U_k^{2n+1})_{0,1},\\qquad\nc_{2n+2}^{(m)}=(U_k^{2n+2})_{0,0}=2c_{2n+1}^{(m)}.\n$$",
+          "title": "Cigler’s Conjecture 1 on Signed Dyck Paths and Cycle Walks",
+          "value": "The identities compute a signed path sum in a strip using ordinary walk counts on a cycle. They relate the periodic down-step weights to the parity of the cycle walk and show how the even and odd terms are connected."
+        },
+        "zh": {
+          "statement": "证明对所有上述 $k,n$ 均有\n$$\nc_{2n+1}^{(m)}=(U_k^{2n+1})_{0,1},\\qquad\nc_{2n+2}^{(m)}=(U_k^{2n+2})_{0,0}=2c_{2n+1}^{(m)}.\n$$",
+          "title": "Cigler 猜想 1：带符号的 Dyck 路径与环图游走",
+          "value": "这些等式用环图上的普通游走计数求出条带内带符号的路径权重和，并把周期性的下降步权重与环图游走的步数奇偶及相邻奇偶项的倍比联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johann Cigler"
+        ],
+        "locator": "§3, Conjecture 1, equation (74), p. 16",
+        "path": "README.md",
+        "prior_credit": "Cigler derived the factor of two in v1, equation (57), and suggested the odd-index cycle interpretation immediately after it. He stated the complete matrix identities as Conjecture 1 in v2. TrureTuring proves all three equalities in CiglerCycleWalk.result at commit 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+        "revision": "6c751fa035ea8f5e9ee20ea3eeb2740f2f6a662e",
+        "sha256": "18dd4961d8900a9a90c848d062e585186b470cf8633f4e7be1d5a8e8618c70b7"
+      },
+      "state": "preparing",
+      "target_digest": "6b70e2cb3520ea19f04e04e966dbdcd6c2a3fcaf1eb1e3849af07ad6cbd30fde"
+    }
+  }
 }
